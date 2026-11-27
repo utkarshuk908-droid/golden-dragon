@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,67 +9,153 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#100d08;
- color:#fff;
- text-align:center;
+margin:0;
+font-family:Arial,sans-serif;
+background:#100900;
+color:white;
+text-align:center;
 }
-header{padding:25px 15px;background:#211606}
-h1{color:#ffca28;font-size:38px}
-.dragon{font-size:100px;margin:25px}
+header{
+padding:35px 15px;
+background:linear-gradient(135deg,#180b00,#493000);
+border-bottom:2px solid #dca52b;
+}
+.dragon{font-size:100px}
+h1{
+color:#ffca28;
+font-size:36px;
+margin:10px;
+}
+h2{color:#ffca28}
 p{color:#ddd;line-height:1.7}
-section{padding:25px 18px}
+section{padding:22px 15px}
 .card{
- background:#241a0b;
- border:1px solid #a87919;
- border-radius:15px;
- padding:22px;
- margin:15px auto;
- max-width:500px;
+background:#241708;
+border:1px solid #a87919;
+border-radius:16px;
+padding:22px;
+margin:15px auto;
+max-width:500px;
 }
-h2{color:#ffc83d}
-a{
- display:inline-block;
- background:#e9a91b;
- color:#171006;
- padding:14px 22px;
- border-radius:8px;
- text-decoration:none;
- font-weight:bold;
- margin:8px;
+.price{
+font-size:28px;
+color:#ffd54f;
+font-weight:bold;
 }
-footer{padding:25px;color:#aaa}
+button{
+background:#d99b18;
+color:#180d00;
+border:0;
+border-radius:9px;
+padding:13px 20px;
+font-weight:bold;
+margin:8px;
+}
+a{color:#ffd54f;text-decoration:none}
+.address{
+font-size:12px;
+overflow-wrap:anywhere;
+color:#ffe09a;
+}
+footer{
+padding:25px;
+background:#211300;
+color:#aaa;
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🐉 GOLDEN DRAGON</h1>
-<p>The Power of the Golden Dragon</p>
-</header>
 <div class="dragon">🐉</div>
+<h1>GOLDEN DRAGON</h1>
+<p>THE POWER OF THE GOLDEN DRAGON</p>
+<p>Welcome to the Golden Dragon Coin Community</p>
+</header>
+
 <section>
-<h2>Welcome to Golden Dragon Coin</h2>
-<p>Welcome to the official Golden Dragon Coin project. A community-driven meme coin built on the Solana ecosystem.</p>
 <div class="card">
-<h2>About Golden Dragon</h2>
-<p>Golden Dragon represents strength, power and prosperity. Join our growing community and become part of the journey.</p>
+<h2>🐉 About Golden Dragon</h2>
+<p>
+Golden Dragon is a community-driven crypto token
+built on the Solana blockchain.
+Join the Golden Dragon community and be part
+of our journey.
+</p>
 </div>
+
 <div class="card">
-<h2>Our Blockchain</h2>
-<p>Solana Ecosystem</p>
-<p>Token: Golden Dragon</p>
+<h2>🪙 Token Information</h2>
+<p>Token Name: Golden Dragon</p>
+<p>Blockchain: Solana</p>
+<p>Symbol: Golden Dragon</p>
+<p>Contract Address:</p>
+<p class="address" id="address">EFzPZuhoLZQzWH2vggx9Ly3HgD23DMSNDgCXXNPdpump</p>
+<button onclick="copyAddress()">COPY ADDRESS</button>
+<p id="copyMsg"></p>
 </div>
+
 <div class="card">
-<h2>Contract Address</h2>
-<p>EFzPZuhoLZQzWH2vggx9Ly3HgD23DMSNDgCXXNPdpump</p>
+<h2>📊 Live Market Data</h2>
+<p>Market Cap / FDV</p>
+<div class="price" id="marketcap">Loading...</div>
+<p id="status">Checking market data...</p>
+<a href="https://dexscreener.com/solana/EFzPZuhoLZQzWH2vggx9Ly3HgD23DMSNDgCXXNPdpump" target="_blank">
+<button>VIEW LIVE CHART</button>
+</a>
 </div>
-<a href="https://pump.fun/coin/EFzPZuhoLZQzWH2vggx9Ly3HgD23DMSNDgCXXNPdpump">Buy on Pump.fun</a>
-<a href="https://solscan.io/token/EFzPZuhoLZQzWH2vggx9Ly3HgD23DMSNDgCXXNPdpump">View on Solscan</a>
+
+<div class="card">
+<h2>🔥 Join Golden Dragon</h2>
+<a href="https://pump.fun/coin/EFzPZuhoLZQzWH2vggx9Ly3HgD23DMSNDgCXXNPdpump" target="_blank">
+<button>BUY ON PUMP.FUN</button>
+</a>
+<br>
+<a href="https://dexscreener.com/solana/EFzPZuhoLZQzWH2vggx9Ly3HgD23DMSNDgCXXNPdpump" target="_blank">
+<button>DEXSCREENER</button>
+</a>
+</div>
 </section>
+
 <footer>
-Golden Dragon Coin © 2026
-<br>Community Driven Meme Coin
+<p>🐉 GOLDEN DRAGON COIN 🐉</p>
+<p>Community • Strength • Golden Future</p>
+<p>Crypto assets involve risk. Do your own research.</p>
 </footer>
+
+<script>
+function copyAddress(){
+const address=document.getElementById("address").innerText;
+navigator.clipboard.writeText(address).then(()=>{
+document.getElementById("copyMsg").innerText="Address Copied!";
+}).catch(()=>{
+document.getElementById("copyMsg").innerText="Please copy the address manually.";
+});
+}
+
+async function loadMarketCap(){
+try{
+const url="https://api.dexscreener.com/latest/dex/tokens/EFzPZuhoLZQzWH2vggx9Ly3HgD23DMSNDgCXXNPdpump";
+const response=await fetch(url);
+const data=await response.json();
+if(data.pairs && data.pairs.length){
+const pair=data.pairs.sort((a,b)=>(b.liquidity?.usd||0)-(a.liquidity?.usd||0))[0];
+const value=pair.marketCap || pair.fdv;
+document.getElementById("marketcap").innerText=
+value ? "$"+Number(value).toLocaleString("en-US") : "Not available";
+document.getElementById("status").innerText=
+"Source: DexScreener • "+pair.chainId;
+}else{
+document.getElementById("marketcap").innerText="Not available";
+document.getElementById("status").innerText="Token market data not found yet.";
+}
+}catch(e){
+document.getElementById("marketcap").innerText="Unavailable";
+document.getElementById("status").innerText="Please check live chart.";
+}
+}
+loadMarketCap();
+setInterval(loadMarketCap,30000);
+</script>
 </body>
 </html>
